@@ -200,10 +200,10 @@ chmod -R 775 uploads/
 
 ---
 
-## 👨‍💻 Dibuat oleh
+## 👨‍💻 Developed By 
 **Imbran Darwis** — S1 Teknik Informatika  
 Universitas Nusa Nipa Maumere, 2025  
 Portfolio Project: Web Dinamis Sekolah (PHP/MySQL)
 
 ---
-*Versi 1.0 — Juni 2025*
+*Versi 1.0 — April 2026*
