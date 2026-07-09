@@ -1,209 +1,264 @@
-# 🏫 Web Sekolah Dinamis
-### Full-Stack PHP + MySQL | Responsif | Panel Admin CRUD
+# 🏫 School Website
+
+> **Modern, fully-featured school website with admin panel, built with PHP & MySQL**
+
+[![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-5.7+-4479A1?style=flat-square&logo=mysql)](https://www.mysql.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)](https://github.com/imbran776/school-website)
 
 ---
 
-## 📋 DAFTAR FITUR
+## 📖 About
 
-### Halaman Publik
-- **Beranda** — Hero animasi, statistik sekolah, berita terbaru, galeri, prestasi, ekskul
-- **Profil** — Identitas sekolah, visi misi, sejarah, ekskul, prestasi
-- **Berita** — List berita dengan filter kategori & pagination
-- **Detail Berita** — Halaman artikel lengkap + sidebar berita lain
-- **Guru & Staf** — Kartu guru dengan foto, jabatan, mata pelajaran
-- **Galeri** — Grid foto dengan lightbox interaktif & filter album
-- **Kontak** — Form kontak dengan simpan ke database
+A comprehensive school management website featuring a public-facing portal and a complete admin control panel. Built with vanilla PHP and MySQL, it provides schools with an easy-to-use platform to showcase information, manage content, and communicate with visitors.
 
-### Panel Admin (CRUD Lengkap)
-- **Dashboard** — Statistik ringkas + grafik + quick links
-- **Berita** — Tambah/edit/hapus berita + rich text editor + toggle publish
-- **Galeri** — Upload/edit/hapus foto + manajemen album
-- **Guru & Staf** — CRUD data guru dengan upload foto
-- **Ekstrakurikuler** — Kelola daftar ekskul + ikon emoji
-- **Prestasi** — Catat prestasi siswa per tingkat
-- **Statistik** — Edit angka-angka di hero section
-- **Profil Sekolah** — Edit semua info sekolah (visi, misi, kontak, dll)
-- **Pesan Masuk** — Baca & balas pesan dari form kontak
-- **Ubah Password** — Ganti password admin
-
-### Teknis
-- ✅ **Responsif** — Mobile-first, otomatis menyesuaikan semua ukuran layar
-- ✅ **PDO + Prepared Statement** — Aman dari SQL Injection
-- ✅ **Upload gambar** — Validasi tipe & ukuran file
-- ✅ **Session-based auth** — Login admin aman
-- ✅ **Scroll reveal** — Animasi saat scroll
-- ✅ **Back to top** — Tombol kembali ke atas
-- ✅ **Lightbox galeri** — Zoom foto interaktif
-- ✅ **Views counter** — Hitung pembaca berita
-- ✅ **SEO basic** — Title & meta description dinamis
+### Key Highlights
+- ✨ **Fully Responsive** — Mobile-first design adapts to all screen sizes
+- 🔒 **Secure** — PDO prepared statements, bcrypt hashing, SQL injection protection
+- ⚡ **Lightweight** — No heavy frameworks, pure PHP for maximum control
+- 📱 **Admin Panel** — Complete CRUD operations for all content
+- 🎯 **SEO Friendly** — Dynamic titles and meta descriptions
 
 ---
 
-## ⚙️ CARA INSTALASI
+## ✨ Features
 
-### 1. Persyaratan Server
-- PHP 7.4 atau lebih baru (disarankan PHP 8.x)
-- MySQL 5.7 atau lebih baru
-- Apache dengan mod_rewrite aktif
-- XAMPP / LARAGON / WAMP / hosting cPanel
+### 📄 Public Pages
+- **Homepage** — Hero section, school statistics, latest news, gallery, achievements
+- **About** — School identity, vision & mission, history, extracurriculars, achievements
+- **News** — Article listings with category filtering and pagination
+- **News Detail** — Full article view with sidebar of related posts
+- **Teachers & Staff** — Staff directory with photos and positions
+- **Gallery** — Photo gallery with interactive lightbox and album filters
+- **Contact** — Contact form with database integration
 
-### 2. Copy File ke Server
+### 🎛️ Admin Panel (Full CRUD)
+- **Dashboard** — Statistics overview, quick links, activity tracking
+- **News Management** — Add, edit, delete articles with rich text editor
+- **Gallery Management** — Upload, manage, and organize photos by album
+- **Staff Management** — Manage teacher and staff profiles with photos
+- **Extracurricular** — Manage school activities with emoji icons
+- **Achievements** — Track student achievements by grade level
+- **Statistics** — Update homepage statistics and metrics
+- **School Profile** — Edit all school information (vision, mission, contact)
+- **Messages** — View and respond to contact form submissions
+- **Security** — Change admin password
+
+---
+
+## 🛠️ Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| **Backend** | PHP 7.4+ |
+| **Database** | MySQL 5.7+ |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript |
+| **Server** | Apache with mod_rewrite |
+| **Security** | PDO, bcrypt, prepared statements |
+| **Authentication** | PHP Sessions |
+| **Responsive** | CSS Grid, Flexbox, Media Queries |
+
+---
+
+## 📋 Requirements
+
+- PHP 7.4 or higher (recommended PHP 8.x)
+- MySQL 5.7 or higher
+- Apache with mod_rewrite enabled
+- Web server: XAMPP, LARAGON, WAMP, or cPanel hosting
+
+---
+
+## 🚀 Quick Start
+
+### 1. Setup Project
+```bash
+# Place the folder in your server root:
+# - XAMPP:   C:/xampp/htdocs/sekolah/
+# - LARAGON: C:/laragon/www/sekolah/
+# - Linux:   /var/www/html/sekolah/
+
+cd sekolah
 ```
-Letakkan folder `sekolah/` di dalam:
-- XAMPP  : C:/xampp/htdocs/sekolah/
-- LARAGON: C:/laragon/www/sekolah/
-- Linux  : /var/www/html/sekolah/
-```
 
-### 3. Import Database
-1. Buka **phpMyAdmin** di browser: `http://localhost/phpmyadmin`
-2. Klik **New** → buat database baru bernama `sekolah_db`
-3. Pilih database `sekolah_db` → klik tab **Import**
-4. Pilih file `database.sql` → klik **Go**
-5. Database berhasil terisi dengan data sample ✅
+### 2. Create Database
+1. Open phpMyAdmin: `http://localhost/phpmyadmin`
+2. Create new database: `sekolah_db`
+3. Go to Import tab → Select `database.sql` → Import
 
-### 4. Konfigurasi Koneksi
-Buka file `config.php`, sesuaikan bagian ini:
-
+### 3. Configure Connection
+Edit `config.php`:
 ```php
-define('DB_HOST', 'localhost');   // biasanya localhost
-define('DB_USER', 'root');        // username MySQL Anda
-define('DB_PASS', '');            // password MySQL Anda (kosong jika XAMPP default)
-define('DB_NAME', 'sekolah_db'); // nama database yang dibuat tadi
-
-define('BASE_URL', 'http://localhost/sekolah/'); // sesuaikan path Anda
+define('DB_HOST', 'localhost');      // Database host
+define('DB_USER', 'root');           // MySQL username
+define('DB_PASS', '');               // MySQL password
+define('DB_NAME', 'sekolah_db');     // Database name
+define('BASE_URL', 'http://localhost/sekolah/'); // Your domain/path
 ```
 
-### 5. Akses Website
-- **Website**: `http://localhost/sekolah/`
-- **Admin Panel**: `http://localhost/sekolah/admin/`
+### 4. Access the Site
+- **Website:** `http://localhost/sekolah/`
+- **Admin Panel:** `http://localhost/sekolah/admin/`
 
-### 6. Login Admin
+### 5. Login
 ```
-Username : admin
-Password : admin123
+Username: admin
+Password: admin123
 ```
-⚠️ **WAJIB ganti password setelah login pertama!**
-Masuk ke Admin → Ubah Password
+⚠️ **Change password immediately after first login!**
 
 ---
 
-## 🗂️ STRUKTUR FOLDER
+## 📁 Project Structure
 
 ```
 sekolah/
-├── admin/                    # Panel admin
-│   ├── includes/
-│   │   ├── admin_header.php  # Header sidebar admin
-│   │   └── admin_footer.php  # Footer + JS admin
-│   ├── index.php             # Dashboard
-│   ├── login.php             # Halaman login
-│   ├── logout.php            # Proses logout
-│   ├── berita.php            # Kelola berita
-│   ├── tambah_berita.php     # Form tambah berita
-│   ├── edit_berita.php       # Form edit berita
-│   ├── galeri.php            # Kelola galeri
-│   ├── guru.php              # Kelola guru
-│   ├── ekskul.php            # Kelola ekskul
-│   ├── prestasi.php          # Kelola prestasi
-│   ├── statistik.php         # Kelola statistik
-│   ├── profil_sekolah.php    # Edit profil sekolah
-│   ├── pesan.php             # Baca pesan masuk
-│   └── password.php          # Ganti password
+├── admin/                      # Admin panel
+│   ├── includes/               # Admin components
+│   ├── index.php               # Dashboard
+│   ├── login.php               # Admin login
+│   ├── berita.php              # News management
+│   ├── galeri.php              # Gallery management
+│   ├── guru.php                # Staff management
+│   ├── ekskul.php              # Extracurricular management
+│   ├── prestasi.php            # Achievement management
+│   ├── statistik.php           # Statistics
+│   ├── profil_sekolah.php      # School profile
+│   ├── pesan.php               # Messages
+│   └── password.php            # Change password
 │
-├── assets/
-│   ├── css/
-│   │   ├── style.css         # CSS halaman publik
-│   │   └── admin.css         # CSS panel admin
+├── assets/                     # Static files
+│   ├── css/                    # Stylesheets
+│   │   ├── style.css           # Public site styles
+│   │   └── admin.css           # Admin panel styles
 │   └── js/
-│       └── main.js           # JavaScript utama
+│       └── main.js             # JavaScript functionality
 │
-├── includes/
-│   ├── header.php            # Header + navbar publik
-│   └── footer.php            # Footer + JS publik
+├── includes/                   # Public site components
+│   ├── header.php              # Navigation
+│   └── footer.php              # Footer
 │
-├── uploads/                  # Folder upload gambar
-│   ├── berita/               # Gambar berita
-│   ├── galeri/               # Foto galeri
-│   └── guru/                 # Foto guru
+├── uploads/                    # User uploads
+│   ├── berita/                 # News images
+│   ├── galeri/                 # Gallery photos
+│   └── guru/                   # Staff photos
 │
-├── index.php                 # Halaman beranda
-├── berita.php                # Daftar berita
-├── detail_berita.php         # Detail artikel
-├── profil.php                # Profil sekolah
-├── guru.php                  # Halaman guru
-├── galeri.php                # Halaman galeri
-├── kontak.php                # Halaman kontak
-├── config.php                # Konfigurasi & koneksi DB
-├── database.sql              # File SQL import database
-├── .htaccess                 # Konfigurasi Apache
-└── README.md                 # Dokumentasi ini
+├── index.php                   # Homepage
+├── berita.php                  # News listing
+├── detail_berita.php           # News detail
+├── profil.php                  # About page
+├── guru.php                    # Staff page
+├── galeri.php                  # Gallery page
+├── kontak.php                  # Contact page
+├── config.php                  # Configuration & DB connection
+├── database.sql                # Database schema & sample data
+├── .htaccess                   # Apache configuration
+└── README.md                   # This file
 ```
 
 ---
 
-## 🎨 KUSTOMISASI
+## 🎨 Customization
 
-### Ganti Nama Sekolah
-Login admin → **Profil Sekolah** → edit semua informasi → Simpan
+### Change School Name & Info
+1. Login to admin panel
+2. Go to **Profil Sekolah** (School Profile)
+3. Edit all information → Save
 
-### Ganti Warna Tema
-Buka `assets/css/style.css`, cari bagian `:root` di atas file:
+### Change Theme Colors
+Edit `assets/css/style.css` — Find the `:root` section:
 ```css
 :root {
-  --navy:  #0D1B2A;    /* Warna utama (biru tua) */
-  --gold:  #C9A94B;    /* Warna aksen (emas) */
-  --cream: #F9F5EE;    /* Warna background */
+  --navy:  #0D1B2A;    /* Primary color */
+  --gold:  #C9A94B;    /* Accent color */
+  --cream: #F9F5EE;    /* Background color */
 }
 ```
-Ganti nilai hex sesuai warna sekolah Anda.
 
-### Upload Foto
-Semua upload gambar tersimpan di folder `uploads/`. Pastikan folder ini memiliki permission **write** (755 atau 775 di Linux).
-
+### Upload Folder Permissions
+Ensure `uploads/` folder is writable:
 ```bash
-# Jika di Linux/hosting:
+# On Linux/hosting:
 chmod -R 775 uploads/
 ```
 
-### Deploy ke Hosting (cPanel)
-1. Compress folder `sekolah/` menjadi ZIP
-2. Upload ke `public_html/` via File Manager cPanel
-3. Extract file ZIP
-4. Import `database.sql` via phpMyAdmin cPanel
-5. Edit `config.php`: ubah DB_USER, DB_PASS, BASE_URL
-6. Akses website di domain Anda
+### Deploy to Hosting (cPanel)
+1. Compress `sekolah/` folder to ZIP
+2. Upload to `public_html/` via File Manager
+3. Extract the ZIP file
+4. Import `database.sql` via phpMyAdmin
+5. Edit `config.php` with hosting credentials
+6. Access site at your domain
 
 ---
 
-## 🔐 KEAMANAN
+## 🔒 Security Features
 
-- Password di-hash dengan **bcrypt** (password_hash)
-- Semua input dibersihkan dengan **htmlspecialchars**
-- Query database menggunakan **PDO Prepared Statement**
-- Folder `uploads/` diblokir eksekusi PHP via `.htaccess`
-- File `config.php` diproteksi dari akses langsung
-
----
-
-## 📞 INFO TEKNIS
-
-| Item | Detail |
-|------|--------|
-| Bahasa | PHP 7.4+ |
-| Database | MySQL 5.7+ |
-| Frontend | HTML5 + CSS3 + Vanilla JS |
-| Font | Playfair Display + Plus Jakarta Sans |
-| Upload | PDO + move_uploaded_file |
-| Auth | PHP Session |
-| Responsif | CSS Grid + Flexbox + Media Query |
+- ✅ Passwords hashed with **bcrypt** (`password_hash()`)
+- ✅ Input sanitization with **htmlspecialchars()**
+- ✅ **PDO Prepared Statements** prevent SQL injection
+- ✅ Upload folder protected from PHP execution (`.htaccess`)
+- ✅ Configuration file protected from direct access
+- ✅ Session-based authentication
 
 ---
 
-## 👨‍💻 Developed By 
-**Imbran Darwis** — S1 Teknik Informatika  
-Universitas Nusa Nipa Maumere, 2025  
-Portfolio Project: Web Dinamis Sekolah (PHP/MySQL)
+## 📝 Database
+
+The included `database.sql` contains:
+- User accounts table with sample admin
+- News articles with categories
+- Staff and teacher information
+- Photo gallery and albums
+- Student achievements
+- Contact messages
+- School profile information
 
 ---
-*Versi 1.0 — April 2026*
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/awesome-feature`)
+3. Commit your changes (`git commit -m 'Add awesome feature'`)
+4. Push to the branch (`git push origin feature/awesome-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Imbran Darwis**
+- **GitHub:** [@imbran776](https://github.com/imbran776)
+- **Education:** S1 Teknik Informatika, Universitas Nusa Nipa Maumere (2025)
+- **Portfolio Project:** Modern School Website Management System
+
+---
+
+## 🎯 Roadmap
+
+- [ ] Student portal integration
+- [ ] Online admission system
+- [ ] Event calendar
+- [ ] Announcement notifications
+- [ ] Multi-language support
+- [ ] Dark mode theme
+- [ ] REST API
+
+---
+
+<div align="center">
+
+**Made with ❤️ by Imbran Darwis**
+
+Version 1.0 • April 2026
+
+</div>
